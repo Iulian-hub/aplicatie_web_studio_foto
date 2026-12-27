@@ -14,6 +14,7 @@ import { Toaster } from "@/components/ui/sonner";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { SiteSessionTracker } from "@/components/SiteSessionTracker";
+import { CookieConsentBanner } from "@/components/CookieConsentBanner";
 
 const themeInitializer = `
 try {
@@ -147,6 +148,7 @@ function RootComponent() {
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <Outlet />
       <SiteSessionTracker />
+      <CookieConsentBanner />
       <Toaster position="top-center" />
     </QueryClientProvider>
   );
