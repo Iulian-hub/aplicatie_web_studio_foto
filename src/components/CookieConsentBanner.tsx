@@ -43,9 +43,11 @@ export function CookieConsentBanner() {
         const parsed = JSON.parse(stored) as Partial<Consent>;
         if (parsed.policyVersion === POLICY_VERSION && parsed.necessary === true) {
           const saved: Consent = {
-            ...defaultConsent,
-            ...parsed,
             necessary: true,
+            preferences: parsed.preferences === true,
+            analytics: parsed.analytics === true,
+            marketing: parsed.marketing === true,
+            policyVersion: POLICY_VERSION,
             updatedAt: typeof parsed.updatedAt === "string" ? parsed.updatedAt : "",
           };
           setConsent(saved);
