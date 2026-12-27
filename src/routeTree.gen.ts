@@ -14,6 +14,7 @@ import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/
 import { Route as AlbumeFiziceRouteImport } from './routes/albume-fizice'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as CariereRouteImport } from './routes/cariere'
+import { Route as CookiePolicyRouteImport } from './routes/politica-cookies'
 import { Route as PortfolioRouteImport } from './routes/portfolio'
 import { Route as PartnerLoginRouteImport } from './routes/partner.login'
 import { Route as PortfolioCategorySlugRouteImport } from './routes/portfolio_.$categorySlug'
@@ -59,6 +60,11 @@ const AuthRoute = AuthRouteImport.update({
 const CariereRoute = CariereRouteImport.update({
   id: '/cariere',
   path: '/cariere',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CookiePolicyRoute = CookiePolicyRouteImport.update({
+  id: '/politica-cookies',
+  path: '/politica-cookies',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PortfolioRoute = PortfolioRouteImport.update({
@@ -192,6 +198,9 @@ export interface FileRoutesByFullPath {
   '/albume-fizice': typeof AlbumeFiziceRoute
   '/auth': typeof AuthRoute
   '/cariere': typeof CariereRoute
+  '/politica-cookies': typeof CookiePolicyRoute
+  '/politica-cookies': typeof CookiePolicyRoute
+  '/politica-cookies': typeof CookiePolicyRoute
   '/portfolio': typeof PortfolioRoute
   '/partner/login': typeof PartnerLoginRoute
   '/portfolio/$categorySlug': typeof PortfolioCategorySlugRoute
@@ -280,6 +289,9 @@ export interface FileRouteTypes {
     | '/albume-fizice'
     | '/auth'
     | '/cariere'
+    | '/politica-cookies'
+    | '/politica-cookies'
+    | '/politica-cookies'
     | '/portfolio'
     | '/partner/login'
     | '/portfolio/$categorySlug'
@@ -367,6 +379,7 @@ export interface RootRouteChildren {
   AlbumeFiziceRoute: typeof AlbumeFiziceRoute
   AuthRoute: typeof AuthRoute
   CariereRoute: typeof CariereRoute
+  CookiePolicyRoute: typeof CookiePolicyRoute
   PortfolioRoute: typeof PortfolioRoute
   PartnerLoginRoute: typeof PartnerLoginRoute
   PortfolioCategorySlugRoute: typeof PortfolioCategorySlugRoute
@@ -411,6 +424,13 @@ declare module '@tanstack/react-router' {
       path: '/cariere'
       fullPath: '/cariere'
       preLoaderRoute: typeof CariereRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/politica-cookies': {
+      id: '/politica-cookies'
+      path: '/politica-cookies'
+      fullPath: '/politica-cookies'
+      preLoaderRoute: typeof CookiePolicyRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/portfolio': {
@@ -616,6 +636,7 @@ const rootRouteChildren: RootRouteChildren = {
   AlbumeFiziceRoute: AlbumeFiziceRoute,
   AuthRoute: AuthRoute,
   CariereRoute: CariereRoute,
+  CookiePolicyRoute: CookiePolicyRoute,
   PortfolioRoute: PortfolioRoute,
   PartnerLoginRoute: PartnerLoginRoute,
   PortfolioCategorySlugRoute: PortfolioCategorySlugRoute,
